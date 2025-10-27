@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waves</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://i.postimg.cc/TY9t0sRH/5061152.png"
+    />
+    <style>
+      body {
+        font-family: "Sora", sans-serif;
+        background-color: #050411;
+        color: #e0e0e0;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(255, 255, 255, 0.1) 1px,
+          transparent 0
+        );
+        background-size: 20px 20px;
+        overflow-x: hidden;
+      }
+
+      .text-gradient {
+        background: linear-gradient(90deg, #a78bfa, #3b82f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .glass-nav {
+        background: rgba(5, 4, 17, 0.5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card-glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+      .card-glass:hover {
+        border-color: rgba(167, 139, 250, 0.5);
+        transform: translateY(-5px);
+      }
+
+      .glow-effect:hover {
+        box-shadow: 0 0 20px rgba(167, 139, 250, 0.2),
+          0 0 40px rgba(59, 130, 246, 0.2);
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+      }
+      .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(167, 139, 250, 0.5);
+      }
+
+      .section-title {
+        font-weight: 700;
+      }
+
+      .form-input {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        color: #e0e0e0;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        width: 100%;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.4);
+      }
+
+      /* Animation for scroll */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050411;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #8b5cf6, #3b82f6);
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav">
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1 class="text-2xl font-bold text-gradient">Waves</h1>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="hover:text-violet-300 transition-colors"
+            >Home</a
+          >
+          <a href="#features" class="hover:text-violet-300 transition-colors"
+            >Features</a
+          >
+          <a href="#team" class="hover:text-violet-300 transition-colors"
+            >Team</a
+          >
+          <a href="#faq" class="hover:text-violet-300 transition-colors">FAQ</a>
+          <a href="#contact" class="hover:text-violet-300 transition-colors"
+            >Contact</a
+          >
+        </nav>
+        <a
+          href="blog.html"
+          class="hidden md:block bg-gradient-to-r from-violet-500 to-blue-500 text-white font-semibold px-5 py-2 rounded-full hover:scale-105 transition-transform"
+        >
+          Join Waves
+        </a>
+        <button id="mobile-menu-button" class="md:hidden text-2xl text-white">
+          ☰
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden">
+        <div class="px-6 pt-2 pb-4 space-y-2">
+          <a href="#home" class="block hover:text-violet-300 transition-colors"
+            >Home</a
+          >
+          <a
+            href="#features"
+            class="block hover:text-violet-300 transition-colors"
+            >Features</a
+          >
+          <a href="#team" class="block hover:text-violet-300 transition-colors"
+            >Team</a
+          >
+          <a href="#faq" class="block hover:text-violet-300 transition-colors"
+            >FAQ</a
+          >
+          <a
+            href="#contact"
+            class="block hover:text-violet-300 transition-colors"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="overflow-x-hidden">
+      <section
+        id="home"
+        class="relative pt-32 pb-20 md:pt-48 md:pb-32 text-center"
+      >
+        <div
+          class="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[600px] bg-gradient-to-tr from-violet-900 via-blue-900 to-transparent opacity-30 rounded-full filter blur-3xl"
+        ></div>
+
+        <div class="container mx-auto px-6 relative">
+          <h2
+            class="text-4xl md:text-6xl font-bold leading-tight tracking-tight"
+          >
+            Dive into the Waves of
+            <span class="text-gradient">Stories & Ideas</span>
+          </h2>
+          <p class="mt-6 max-w-3xl mx-auto text-lg text-gray-400">
+            A vibrant community blog where every voice finds its stage. Share,
+            connect, and explore a universe of ideas with a modern,
+            user-friendly interface.
+          </p>
+          <div class="mt-10 flex justify-center gap-4">
+            <a
+              href="blog.html"
+              class="btn-primary text-white font-semibold text-sm px-8 py-3 rounded-full shadow-lg shadow-violet-500/20"
+            >
+              Start Writing
+            </a>
+            <a
+              href="blog.html"
+              class="btn-secondary text-white font-semibold px-4 text-sm py-3 rounded-full"
+            >
+              Explore Blogs
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="container mx-auto px-6 text-center">
+          <h3
+            class="text-sm uppercase text-gray-500 font-semibold tracking-widest"
+          >
+            Powered by Modern Technologies
+          </h3>
+          <div
+            class="mt-8 flex justify-center items-center gap-8 md:gap-12 flex-wrap"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg"
+              alt="HTML5"
+              class="h-8 md:h-10 opacity-60 hover:opacity-100 transition-opacity"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg"
+              alt="CSS3"
+              class="h-8 md:h-10 opacity-60 hover:opacity-100 transition-opacity"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png"
+              alt="JavaScript"
+              class="h-8 md:h-10 opacity-60 hover:opacity-100 transition-opacity"
+            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg"
+              alt="Tailwind CSS"
+              class="h-6 md:h-8 opacity-60 hover:opacity-100 transition-opacity"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="py-20 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+          <span class="text-violet-400 font-semibold">Our Features</span>
+          <h2 class="section-title text-3xl md:text-4xl mt-2">
+            What Makes Waves Shine
+          </h2>
+          <p class="mt-4 max-w-2xl mx-auto text-gray-400">
+            Everything you need to build your voice and connect with a global
+            community.
+          </p>
+
+          <div
+            class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left"
+          >
+            <div class="card-glass p-8 rounded-2xl glow-effect fade-in-up">
+              <div
+                class="w-12 h-12 bg-violet-500/20 text-violet-300 rounded-lg flex items-center justify-center text-2xl"
+              >
+                ✍️
+              </div>
+              <h3 class="font-bold text-xl mt-6">Unleash Your Voice</h3>
+              <p class="mt-2 text-gray-400">
+                Share your thoughts, stories, and expertise with a supportive
+                global audience.
+              </p>
+            </div>
+
+            <div
+              class="card-glass p-8 rounded-2xl glow-effect fade-in-up"
+              style="transition-delay: 100ms"
+            >
+              <div
+                class="w-12 h-12 bg-blue-500/20 text-blue-300 rounded-lg flex items-center justify-center text-2xl"
+              >
+                🤝
+              </div>
+              <h3 class="font-bold text-xl mt-6">Engage & Connect</h3>
+              <p class="mt-2 text-gray-400">
+                Like, comment, and follow your favorite writers to build lasting
+                connections.
+              </p>
+            </div>
+
+            <div
+              class="card-glass p-8 rounded-2xl glow-effect fade-in-up"
+              style="transition-delay: 200ms"
+            >
+              <div
+                class="w-12 h-12 bg-violet-500/20 text-violet-300 rounded-lg flex items-center justify-center text-2xl"
+              >
+                🔗
+              </div>
+              <h3 class="font-bold text-xl mt-6">Share Your Passions</h3>
+              <p class="mt-2 text-gray-400">
+                Easily share articles on social media to reach a wider audience
+                effortlessly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="team" class="py-20 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+          <span class="text-violet-400 font-semibold">Our Team</span>
+          <h2 class="section-title text-3xl md:text-4xl mt-2">
+            Meet the Waves Crew
+          </h2>
+          <div
+            class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+          >
+            <div class="fade-in-up">
+              <h4 class="font-semibold text-xl">Gayatri Kulkarni</h4>
+              <p class="text-violet-400">Front-End Developer</p>
+            </div>
+            <div class="fade-in-up" style="transition-delay: 100ms">
+              <h4 class="font-semibold text-xl">Priyanka Salunkhe</h4>
+              <p class="text-violet-400">Front-End Developer</p>
+            </div>
+            <div class="fade-in-up" style="transition-delay: 200ms">
+              <h4 class="font-semibold text-xl">Roshni Purohit</h4>
+              <p class="text-violet-400">UI Designing</p>
+            </div>
+            <div class="fade-in-up" style="transition-delay: 300ms">
+              <h4 class="font-semibold text-xl">Siddhi More</h4>
+              <p class="text-violet-400">Database integration</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="py-20 md:py-32">
+        <div class="container mx-auto px-6 max-w-3xl">
+          <h2 class="section-title text-3xl md:text-4xl font-bold text-center">
+            Frequently Asked Questions
+          </h2>
+          <div class="mt-12 space-y-4" id="faq-container">
+            <div class="faq-item card-glass rounded-lg fade-in-up">
+              <button
+                class="faq-question w-full flex justify-between items-center text-left p-6"
+              >
+                <span class="font-semibold text-lg"
+                  >Is it free to post blogs on Waves?</span
+                >
+                <span
+                  class="text-2xl text-violet-400 transform transition-transform duration-300"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out"
+              >
+                <p class="p-6 pt-0 text-gray-400">
+                  Absolutely! Waves is a community-driven platform, and it's
+                  completely free for anyone to sign up and start publishing
+                  their stories and articles.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item card-glass rounded-lg fade-in-up">
+              <button
+                class="faq-question w-full flex justify-between items-center text-left p-6"
+              >
+                <span class="font-semibold text-lg"
+                  >Can I customize my author profile?</span
+                >
+                <span
+                  class="text-2xl text-violet-400 transform transition-transform duration-300"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out"
+              >
+                <p class="p-6 pt-0 text-gray-400">
+                  Yes! We encourage you to personalize your profile with a
+                  photo, bio, and links to your social media. A great profile
+                  helps readers connect with you.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item card-glass rounded-lg fade-in-up">
+              <button
+                class="faq-question w-full flex justify-between items-center text-left p-6"
+              >
+                <span class="font-semibold text-lg"
+                  >What kind of content can I post?</span
+                >
+                <span
+                  class="text-2xl text-violet-400 transform transition-transform duration-300"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out"
+              >
+                <p class="p-6 pt-0 text-gray-400">
+                  You can write about anything you're passionate about, from
+                  tech and travel to personal stories and creative writing. We
+                  just ask that all content adheres to our community guidelines
+                  to keep Waves a safe and respectful space.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="py-20 md:py-32">
+        <div class="container mx-auto px-6 text-center relative">
+          <div
+            class="absolute inset-0 -top-20 w-full h-[400px] bg-gradient-to-tr from-violet-900 via-blue-900 to-transparent opacity-30 rounded-full filter blur-3xl"
+          ></div>
+          <div class="relative">
+            <h2 class="section-title text-3xl md:text-5xl font-bold">
+              Ready to Make Waves?
+            </h2>
+            <p class="mt-4 max-w-xl mx-auto text-gray-400">
+              Join our community of writers and readers today. Let's create
+              something amazing together.
+            </p>
+            <a
+              href="#"
+              class="mt-8 inline-block btn-primary text-white font-semibold px-8 py-4 rounded-full shadow-lg shadow-violet-500/30"
+            >
+              Get Started for Free
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 mt-20">
+      <div class="container mx-auto px-6 py-12">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-8"
+        >
+          <div>
+            <h3 class="text-xl font-bold text-gradient">Waves</h3>
+            <p class="mt-2 text-gray-500">
+              Crafting the future of community blogging.
+            </p>
+          </div>
+          <div class="flex gap-8 text-gray-400">
+            <a href="#features" class="hover:text-white">Features</a>
+            <a href="#team" class="hover:text-white">Team</a>
+            <a href="#contact" class="hover:text-white">Contact</a>
+          </div>
+        </div>
+        <div
+          class="mt-12 text-center text-gray-600 border-t border-white/10 pt-8"
+        >
+          <p>&copy; 2025 Waves. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenuButton.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        // FAQ Accordion
+        const faqContainer = document.getElementById("faq-container");
+        if (faqContainer) {
+          faqContainer.addEventListener("click", function (e) {
+            const questionButton = e.target.closest(".faq-question");
+            if (!questionButton) return;
+
+            const faqItem = questionButton.parentElement;
+            const answer = faqItem.querySelector(".faq-answer");
+            const icon = questionButton.querySelector("span:last-child");
+
+            // Close all other open FAQs
+            faqContainer.querySelectorAll(".faq-item").forEach((item) => {
+              if (item !== faqItem) {
+                const otherAnswer = item.querySelector(".faq-answer");
+                const otherIcon = item.querySelector(
+                  ".faq-question span:last-child"
+                );
+                otherAnswer.style.maxHeight = "0px";
+                otherIcon.classList.remove("rotate-45");
+              }
+            });
+
+            // Toggle the clicked FAQ
+            if (answer.style.maxHeight && answer.style.maxHeight !== "0px") {
+              answer.style.maxHeight = "0px";
+              icon.classList.remove("rotate-45");
+            } else {
+              answer.style.maxHeight = answer.scrollHeight + "px";
+              icon.classList.add("rotate-45");
+            }
+          });
+        }
+
+        // Scroll Animations
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+          }
+        );
+
+        const elementsToAnimate = document.querySelectorAll(".fade-in-up");
+        elementsToAnimate.forEach((el) => {
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>
